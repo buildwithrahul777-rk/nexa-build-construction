@@ -1,438 +1,385 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Nexa Build Construction — Tiles, Sanitary &amp; Architectural Lighting</title>
-<meta name="description" content="Every detail, perfectly curated. Premium Tiles, Sanitary Ware, LED Lighting, Stair Sensors & Profile Lighting by Nexa Build Construction.">
-<meta name="theme-color" content="#0D253D">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy: #0D253D;
-    --navy-deep: #071726;
-    --blue: #1B7CB8;
-    --blue-light: #E8F4FC;
-    --gold: #C8A262;
-    --bg: #F6F8FA;
-    --card: #FFFFFF;
-    --ink: #122436;
-    --muted: #5A6B7B;
-    --line: rgba(13, 37, 61, 0.09);
-    --radius: 18px;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
-    background: var(--bg); color: var(--ink);
-    line-height: 1.55; padding-bottom: 84px;
-    -webkit-font-smoothing: antialiased;
-  }
-  img { display: block; width: 100%; height: auto; }
-  a { color: inherit; text-decoration: none; }
-  h1, h2, h3 { font-family: "Outfit", sans-serif; letter-spacing: -0.02em; }
-  .wrap { width: min(1120px, 92vw); margin: 0 auto; }
-
-  /* Sticky Top Header */
-  header {
-    position: sticky; top: 0; z-index: 60;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 0; gap: 12px;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand-mark {
-    width: 38px; height: 38px; border-radius: 10px;
-    background: linear-gradient(135deg, var(--navy), var(--blue));
-    color: #fff; font-family: "Outfit", sans-serif; font-weight: 700;
-    font-size: 16px; display: flex; align-items: center; justify-content: center;
-    letter-spacing: -0.04em;
-  }
-  .brand-text b { display: block; font-size: 15px; line-height: 1.1; color: var(--navy); }
-  .brand-text span { font-size: 10.5px; color: var(--blue); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-  .nav-cta {
-    padding: 9px 16px; border-radius: 999px;
-    background: var(--navy); color: #fff;
-    font-size: 12.5px; font-weight: 600; white-space: nowrap;
-  }
-
-  /* Hero */
-  .hero {
-    position: relative; overflow: hidden;
-    background: var(--navy-deep); color: #fff;
-    padding: 0 0 42px;
-  }
-  .hero-media {
-    position: relative; aspect-ratio: 4 / 3; max-height: 520px; width: 100%; overflow: hidden;
-  }
-  .hero-media img { width: 100%; height: 100%; object-fit: cover; }
-  .hero-media::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(to bottom, rgba(7,23,38,0.18) 0%, rgba(7,23,38,0.35) 55%, var(--navy-deep) 100%);
-  }
-  .hero-body { position: relative; margin-top: -64px; z-index: 2; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 12px; border-radius: 999px;
-    background: rgba(27,124,184,0.28); border: 1px solid rgba(130,200,255,0.4);
-    font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-  .hero h1 { font-size: clamp(32px, 8vw, 56px); line-height: 1.03; font-weight: 700; }
-  .hero h1 span { color: #6CC4FF; }
-  .hero p { margin-top: 12px; font-size: 15px; color: rgba(255,255,255,0.8); max-width: 46ch; }
-  .hero-btns { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 13px 22px; border-radius: 999px; font-size: 14px; font-weight: 600;
-    border: none; cursor: pointer; transition: transform 0.2s ease;
-  }
-  .btn:active { transform: scale(0.98); }
-  .btn-wa { background: #16A34A; color: #fff; }
-  .btn-outline-w { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
-  .btn-navy { background: var(--navy); color: #fff; width: 100%; }
-
-  /* Trust Strip */
-  .trust-strip {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
-    margin: -18px auto 0; position: relative; z-index: 4;
-  }
-  .trust-card {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 14px; padding: 14px; text-align: center;
-    box-shadow: 0 10px 26px rgba(13,37,61,0.06);
-  }
-  .trust-card b { display: block; font-size: 13px; color: var(--navy); }
-  .trust-card span { font-size: 11.5px; color: var(--muted); }
-
-  /* Sections */
-  section { padding: 48px 0; }
-  .sec-kicker {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--blue); margin-bottom: 6px;
-  }
-  .sec-title { font-size: clamp(25px, 6vw, 38px); color: var(--navy); line-height: 1.08; }
-  .sec-sub { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
-
-  /* Filter Pills */
-  .tabs {
-    display: flex; gap: 8px; overflow-x: auto; padding: 18px 0 8px;
-    scrollbar-width: none;
-  }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab {
-    flex-shrink: 0; padding: 9px 16px; border-radius: 999px;
-    border: 1px solid var(--line); background: #fff; color: var(--ink);
-    font-size: 13px; font-weight: 600; cursor: pointer;
-  }
-  .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-
-  /* Product Grid */
-  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 14px; }
-  .cat-card {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 20px;
-    box-shadow: 0 8px 24px rgba(13,37,61,0.04);
-    display: flex; flex-direction: column; gap: 12px;
-  }
-  .cat-card.hidden { display: none; }
-  .cat-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .cat-badge {
-    font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 5px 10px; border-radius: 999px;
-    background: var(--blue-light); color: var(--blue);
-  }
-  .cat-card h3 { font-size: 21px; color: var(--navy); }
-  .cat-tag { font-size: 13px; font-weight: 600; color: var(--gold); margin-top: -6px; }
-  .cat-list { list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--muted); }
-  .cat-list li { display: flex; align-items: center; gap: 8px; }
-  .cat-list li::before {
-    content: "✓"; width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
-    background: #E6F4EA; color: #15803D; font-size: 11px; font-weight: 700;
-    display: inline-flex; align-items: center; justify-content: center;
-  }
-  .cat-wa {
-    margin-top: auto; padding: 11px 16px; border-radius: 12px;
-    background: var(--bg); color: var(--navy); font-size: 13.5px; font-weight: 600;
-    display: flex; align-items: center; justify-content: space-between;
-    border: 1px solid var(--line);
-  }
-
-  /* Feature Showcase */
-  .feature-band {
-    background: var(--navy); color: #fff; border-radius: 22px; overflow: hidden;
-    display: grid; grid-template-columns: 1fr;
-  }
-  .feature-band img { aspect-ratio: 16 / 10; object-fit: cover; }
-  .feature-copy { padding: 24px 22px; }
-  .feature-copy h3 { font-size: 24px; margin-top: 6px; }
-  .feature-copy p { margin-top: 10px; font-size: 14px; color: rgba(255,255,255,0.78); }
-
-  /* Form Card */
-  .form-card {
-    background: #fff; border: 1px solid var(--line); border-radius: 20px;
-    padding: 24px 20px; box-shadow: 0 12px 32px rgba(13,37,61,0.06);
-    margin-top: 20px;
-  }
-  .field { display: grid; gap: 6px; margin-bottom: 14px; }
-  .field label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--navy); }
-  .field input, .field select, .field textarea {
-    width: 100%; padding: 12px 14px; border-radius: 12px;
-    border: 1px solid rgba(13,37,61,0.16); font: inherit; font-size: 14.5px;
-    background: var(--bg);
-  }
-  .err { color: #B42318; font-size: 12.5px; min-height: 18px; margin-bottom: 8px; font-weight: 600; }
-
-  footer {
-    background: var(--navy-deep); color: rgba(255,255,255,0.72);
-    padding: 36px 0 28px; text-align: center; font-size: 13px;
-  }
-  footer b { color: #fff; font-family: "Outfit", sans-serif; font-size: 18px; display: block; margin-bottom: 4px; }
-  footer .ig { display: inline-block; margin-top: 10px; color: #6CC4FF; font-weight: 600; }
-
-  /* Mobile Bottom Sticky Action Bar */
-  .dock {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
-    background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
-    border-top: 1px solid var(--line);
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px;
-  }
-  .dock a {
-    padding: 12px; border-radius: 12px; text-align: center;
-    font-size: 14px; font-weight: 700;
-  }
-  .dock-call { background: var(--navy); color: #fff; }
-  .dock-wa { background: #16A34A; color: #fff; }
-
-  @media (min-width: 760px) {
-    body { padding-bottom: 0; }
-    .dock { display: none; }
-    .hero-media { aspect-ratio: 21 / 9; }
-    .trust-strip { grid-template-columns: repeat(4, 1fr); }
-    .grid { grid-template-columns: repeat(3, 1fr); }
-    .feature-band { grid-template-columns: 1.1fr 0.9fr; align-items: center; }
-    .feature-band img { height: 100%; aspect-ratio: auto; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: start; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nexa Build Construction — Tiles, Sanitary, Lighting &amp; Architectural Profiles</title>
+  <meta name="description" content="Every detail, perfectly curated. Premium Tiles, Sanitary Ware, Modern LED Lighting, Automatic Stair Sensors & Profile Lighting by Nexa Build Construction.">
+  <meta name="theme-color" content="#060B12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top">
-      <div class="brand-mark">NB</div>
-      <div class="brand-text">
-        <b>Nexa Build</b>
-        <span>Construction &amp; Interiors</span>
-      </div>
+  <!-- Preloader -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-crest">NB</div>
+    <div class="loader-wordmark">Nexa Build</div>
+    <div class="loader-sub">Construction &amp; Architectural Finishes</div>
+    <div class="loader-bar"><i id="loadbar"></i></div>
+  </div>
+
+  <!-- Adaptive Nav -->
+  <header id="brandnav" class="top-nav">
+    <a class="nav-brand" href="#track">
+      <span class="brand-crest">NB</span>
+      <span class="brand-meta">
+        <b>NEXA BUILD</b>
+        <span>Building Your Dreams</span>
+      </span>
     </a>
-    <a class="nav-cta" href="https://wa.me/918453787205?text=Hello%20Nexa%20Build%20Construction%2C%20I%20want%20product%20details%20and%20best%20price.">Get Quote</a>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <div class="hero-media">
-      <img src="assets/hero.jpg" alt="Modern luxury bathroom and foyer with marble tiles, sanitary ware and LED profile lighting">
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#collections">Collections</a>
+      <a href="#craft">Showroom</a>
+      <a href="#specs">Standards</a>
+      <a href="#gallery">Gallery</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-tel" href="tel:+918453787205">84537 87205</a>
+      <a class="nav-cta" href="#quote">Get Quote</a>
     </div>
-    <div class="wrap hero-body">
-      <span class="eyebrow">One-Stop Interior Solution</span>
-      <h1>Every Detail,<br><span>Perfectly Curated.</span></h1>
-      <p>Premium Tiles, Sanitary Ware, Architectural LED Lighting, Automatic Stair Sensors &amp; Profile Lighting — built for lasting homes.</p>
-      <div class="hero-btns">
-        <a class="btn btn-wa" href="https://wa.me/918453787205?text=Namaste%20Rahman%20Sir%2C%20I%20saw%20your%20website%20and%20want%20catalogue%20%26%20pricing.">WhatsApp Us</a>
-        <a class="btn btn-outline-w" href="#products">View Products</a>
+  </header>
+
+  <!-- Chapter Rail (Desktop) -->
+  <aside id="filmRail" class="film-rail" aria-hidden="true">
+    <span class="rail-num" id="railNum">01</span>
+    <div class="rail-track"><i id="railFill"></i></div>
+    <ol class="rail-dots">
+      <li class="active" data-goto="0.00"></li>
+      <li data-goto="0.20"></li>
+      <li data-goto="0.38"></li>
+      <li data-goto="0.56"></li>
+      <li data-goto="0.74"></li>
+      <li data-goto="0.94"></li>
+    </ol>
+    <span class="rail-total">06</span>
+  </aside>
+
+  <main>
+    <!-- ═══ ACT I · 6-CHAPTER 3D PERSPECTIVE SCROLL FILM ═══ -->
+    <section id="track" aria-label="Nexa Build architectural showroom tour">
+      <div id="stage">
+        <div class="camera-rig">
+          <div class="film-layer" data-layer="0" data-start="-0.10" data-end="0.22">
+            <img src="assets/hero.jpg" alt="Luxury modern bathroom and foyer showroom with marble tiles and profile lighting" fetchpriority="high" decoding="sync">
+            <div class="scrim scrim-hero"></div>
+          </div>
+          <div class="film-layer" data-layer="1" data-start="0.14" data-end="0.41">
+            <img src="assets/tiles.jpg" alt="Large-format architectural porcelain and marble vitrified tile slabs" decoding="async">
+            <div class="scrim scrim-left"></div>
+          </div>
+          <div class="film-layer" data-layer="2" data-start="0.33" data-end="0.59">
+            <img src="assets/sanitary.jpg" alt="Sculptural white ceramic sanitary ware suite against dark stone walls" decoding="async">
+            <div class="scrim scrim-right"></div>
+          </div>
+          <div class="film-layer" data-layer="3" data-start="0.51" data-end="0.77">
+            <img src="assets/pendant.jpg" alt="Designer matte-black and brass pendant LED lights glowing softly" decoding="async">
+            <div class="scrim scrim-left"></div>
+          </div>
+          <div class="film-layer" data-layer="4" data-start="0.69" data-end="0.92">
+            <img src="assets/lighting.jpg" alt="Floating wooden staircase with automatic warm LED stair sensor lights" decoding="async">
+            <div class="scrim scrim-right"></div>
+          </div>
+          <div class="film-layer" data-layer="5" data-start="0.83" data-end="1.20">
+            <img src="assets/profile.jpg" alt="Minimalist dark corridor with seamless linear LED profile lighting" decoding="async">
+            <div class="scrim scrim-end"></div>
+          </div>
+        </div>
+
+        <canvas id="dustCanvas" aria-hidden="true"></canvas>
+        <div class="stage-vignette" aria-hidden="true"></div>
+        <div class="film-exit-fade" aria-hidden="true"></div>
+        <div class="mobile-progress" aria-hidden="true"><i id="mobileBar"></i></div>
+
+        <!-- Chapter 0 · Hero -->
+        <div class="caption cap-center" data-in="-0.08" data-hold="0.03" data-out="0.16">
+          <p class="cap-eyebrow">Tiles · Sanitary · Architectural Lighting</p>
+          <h1>NEXA BUILD<br><em>Perfectly Curated.</em></h1>
+          <p class="cap-tagline">One-stop destination for durable surfaces, sculptural bathware, smart stair sensors, and seamless linear lighting.</p>
+          <div class="hero-chips">
+            <span>5 Curated Lines</span>
+            <span>Best Price Guarantee</span>
+            <span>On-Time Delivery</span>
+          </div>
+        </div>
+
+        <!-- Chapter 1 · Tiles -->
+        <div class="caption cap-left" data-in="0.18" data-hold="0.26" data-out="0.35">
+          <p class="cap-eyebrow">01 · Architectural Surfaces</p>
+          <h2>Tiles built for<br><em>timeless spaces.</em></h2>
+          <p class="cap-copy">Wall, floor, and large-format vitrified tiles chosen for high durability, clean edges, and effortless maintenance.</p>
+        </div>
+
+        <!-- Chapter 2 · Sanitary -->
+        <div class="caption cap-right" data-in="0.37" data-hold="0.45" data-out="0.53">
+          <p class="cap-eyebrow">02 · Sanitary Ware</p>
+          <h2>Beauty that meets<br><em>everyday function.</em></h2>
+          <p class="cap-copy">Trusted brands, refined silhouettes, and long-lasting bathware curated for modern homes and commercial spaces.</p>
+        </div>
+
+        <!-- Chapter 3 · Lighting -->
+        <div class="caption cap-left" data-in="0.55" data-hold="0.63" data-out="0.71">
+          <p class="cap-eyebrow">03 · Modern LED Lighting</p>
+          <h2>Atmosphere crafted<br><em>in warm light.</em></h2>
+          <p class="cap-copy">Energy-efficient architectural LED fixtures designed to elevate every living room, lounge, and showroom.</p>
+        </div>
+
+        <!-- Chapter 4 · Stair Sensors -->
+        <div class="caption cap-right" data-in="0.73" data-hold="0.80" data-out="0.86">
+          <p class="cap-eyebrow">04 · Smart Steps</p>
+          <h2>Motion light that<br><em>welcomes you home.</em></h2>
+          <p class="cap-copy">Automatic ON/OFF stair sensor kits — effortless safety, sleek concealed wiring, and ultra-low power draw.</p>
+        </div>
+
+        <!-- Chapter 5 · Profile Lighting Finale -->
+        <div class="caption cap-center" data-in="0.87" data-hold="0.95" data-out="1.15">
+          <p class="cap-eyebrow">05 · Linear Profile Lighting</p>
+          <h2>We build quality.<br><em>You live beautifully.</em></h2>
+          <p class="cap-copy">Explore all 5 product lines below and request catalogue photos or project pricing straight on WhatsApp.</p>
+          <div class="finale-actions">
+            <a href="#collections" class="btn-accent">Explore 5 Collections</a>
+            <a href="tel:+918453787205" class="btn-glass">Call 84537 87205</a>
+          </div>
+        </div>
+
+        <div id="scroll-cue" aria-hidden="true"><span>Scroll</span><i class="cue-line"></i></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="wrap trust-strip">
-    <div class="trust-card"><b>Premium Quality</b><span>Trusted curated brands</span></div>
-    <div class="trust-card"><b>Durable &amp; Reliable</b><span>Long-life finishes</span></div>
-    <div class="trust-card"><b>Best Price</b><span>Direct wholesale value</span></div>
-    <div class="trust-card"><b>On-Time Delivery</b><span>Expert project support</span></div>
-  </div>
+    <!-- ═══ ACT II · BRAND HOMEPAGE ═══ -->
 
-  <section id="products">
-    <div class="wrap">
-      <p class="sec-kicker">Product Catalogue</p>
-      <h2 class="sec-title">5 Curated Collections</h2>
-      <p class="sec-sub">Tap any category to filter or request latest catalogue photos directly on WhatsApp.</p>
-
-      <div class="tabs" role="tablist">
-        <button class="tab active" data-cat="all">All (5)</button>
-        <button class="tab" data-cat="tiles">Tiles</button>
-        <button class="tab" data-cat="sanitary">Sanitary</button>
-        <button class="tab" data-cat="lighting">Lighting</button>
-        <button class="tab" data-cat="sensor">Stair Sensor</button>
-        <button class="tab" data-cat="profile">Profile Lights</button>
+    <section class="bp bp-manifesto">
+      <div class="wrap" data-reveal>
+        <p class="kicker">Better Products · Better Living</p>
+        <h2 class="manifesto">Every detail.<br>One <em>trusted</em> showroom.</h2>
+        <p class="manifesto-sub">From vitrified slabs to concealed stair sensors — Nexa Build Construction unites quality materials with expert project support.</p>
       </div>
+    </section>
 
-      <div class="grid">
-        <article class="cat-card" data-cat="tiles">
-          <div class="cat-head"><span class="cat-badge">01 · Surfaces</span></div>
-          <h3>Tiles</h3>
-          <p class="cat-tag">Style That Lasts</p>
-          <ul class="cat-list">
-            <li>Premium Quality Wall &amp; Floor Tiles</li>
-            <li>Large-Format Vitrified Tiles</li>
-            <li>Modern Textures &amp; Easy-Clean Finish</li>
-            <li>High Durability for Homes &amp; Offices</li>
-          </ul>
-          <a class="cat-wa" href="https://wa.me/918453787205?text=Hello%2C%20please%20share%20Tiles%20designs%20and%20price.">Ask Tiles Price on WhatsApp <span>→</span></a>
-        </article>
+    <!-- Interactive 3D-Tilt 5-Collection Explorer -->
+    <section class="bp" id="collections">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Product Catalogue · 5 Lines</p>
+          <h2>Curated <em>Collections.</em></h2>
+          <p class="lead">Filter by category, tap any card for specs &amp; features, or request direct WhatsApp pricing in one tap.</p>
+        </div>
 
-        <article class="cat-card" data-cat="sanitary">
-          <div class="cat-head"><span class="cat-badge">02 · Bathware</span></div>
-          <h3>Sanitary Ware</h3>
-          <p class="cat-tag">Beauty Meets Function</p>
-          <ul class="cat-list">
-            <li>Premium Basins, Commodes &amp; Fittings</li>
-            <li>Elegant Modern Silhouettes</li>
-            <li>Long-Lasting &amp; Easy Maintenance</li>
-            <li>Trusted Certified Brands</li>
-          </ul>
-          <a class="cat-wa" href="https://wa.me/918453787205?text=Hello%2C%20please%20share%20Sanitary%20Ware%20catalogue%20and%20price.">Ask Sanitary Price on WhatsApp <span>→</span></a>
-        </article>
+        <div class="filter-bar" data-reveal>
+          <button class="chip active" data-cat="all" type="button">All (5)</button>
+          <button class="chip" data-cat="tiles" type="button">Tiles</button>
+          <button class="chip" data-cat="sanitary" type="button">Sanitary Ware</button>
+          <button class="chip" data-cat="lighting" type="button">LED Lighting</button>
+          <button class="chip" data-cat="sensor" type="button">Stair Sensors</button>
+          <button class="chip" data-cat="profile" type="button">Profile Lighting</button>
+        </div>
 
-        <article class="cat-card" data-cat="lighting">
-          <div class="cat-head"><span class="cat-badge">03 · Illumination</span></div>
-          <h3>Modern LED Lighting</h3>
-          <p class="cat-tag">Light Up Your World</p>
-          <ul class="cat-list">
-            <li>Stylish Architectural LED Fixtures</li>
-            <li>Energy-Efficient Long Life</li>
-            <li>Warm &amp; Cool Ambience Options</li>
-            <li>Ideal for Living, Dining &amp; Showrooms</li>
-          </ul>
-          <a class="cat-wa" href="https://wa.me/918453787205?text=Hello%2C%20please%20share%20LED%20Lighting%20options%20and%20price.">Ask Lighting Price on WhatsApp <span>→</span></a>
-        </article>
-
-        <article class="cat-card" data-cat="sensor">
-          <div class="cat-head"><span class="cat-badge">04 · Smart Home</span></div>
-          <h3>Stair Sensor Lights</h3>
-          <p class="cat-tag">Smart Steps, Safety First</p>
-          <ul class="cat-list">
-            <li>Automatic ON/OFF Motion Detection</li>
-            <li>Low Energy Consumption</li>
-            <li>Clean, Easy Installation</li>
-            <li>Fits Wooden, Marble &amp; Tile Stairs</li>
-          </ul>
-          <a class="cat-wa" href="https://wa.me/918453787205?text=Hello%2C%20I%20want%20details%20for%20Automatic%20Stair%20Sensor%20Lights.">Ask Sensor Kit Price on WhatsApp <span>→</span></a>
-        </article>
-
-        <article class="cat-card" data-cat="profile">
-          <div class="cat-head"><span class="cat-badge">05 · Architectural</span></div>
-          <h3>Profile Lighting</h3>
-          <p class="cat-tag">Perfect Light, Perfect Look</p>
-          <ul class="cat-list">
-            <li>Premium Aluminium LED Profiles</li>
-            <li>Hidden Seamless Linear Glow</li>
-            <li>Modern Sleek Ceiling &amp; Wall Finish</li>
-            <li>Wide Range of Sizes &amp; Colours</li>
-          </ul>
-          <a class="cat-wa" href="https://wa.me/918453787205?text=Hello%2C%20please%20share%20Profile%20Lighting%20range%20and%20rates.">Ask Profile Rate on WhatsApp <span>→</span></a>
-        </article>
+        <div class="prod-grid" id="prodGrid"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section style="padding-top: 8px;">
-    <div class="wrap">
-      <div class="feature-band">
-        <img src="assets/lighting.jpg" alt="Modern floating wooden staircase with warm automatic LED stair sensor lights and linear wall profile lighting" loading="lazy">
-        <div class="feature-copy">
-          <p class="sec-kicker" style="color:#6CC4FF;">Signature Highlight</p>
-          <h3>Smart Stair Sensors &amp; Linear Profile Lighting</h3>
-          <p>Turn ordinary ceilings and staircases into architectural showpieces. Motion-triggered warmth, zero harsh glare, and lasting energy efficiency.</p>
-          <a class="btn btn-wa" style="margin-top:18px;" href="https://wa.me/918453787205?text=Hello%2C%20please%20share%20Smart%20Stair%20Sensor%20%26%20Profile%20Lighting%20demo%20and%20quote.">Request Demo &amp; Quote</a>
+    <!-- Split Craft Chapters -->
+    <section class="bp bp-elevated" id="craft">
+      <div class="wrap split">
+        <figure class="split-img" data-reveal>
+          <img src="assets/lighting.jpg" alt="Automatic LED stair sensor lighting" loading="lazy">
+        </figure>
+        <div class="split-copy" data-reveal>
+          <p class="kicker">Smart Architecture</p>
+          <h2>Precision lighting,<br><em>zero clutter.</em></h2>
+          <p class="lead">Hidden aluminium profiles and motion-triggered step lighting transform ordinary corridors and staircases into signature hotel-grade interiors.</p>
+          <ul class="feat-list">
+            <li><span>01</span> Automatic ON/OFF motion sensing on every step</li>
+            <li><span>02</span> Seamless recessed wall &amp; ceiling linear profiles</li>
+            <li><span>03</span> Energy-saving LEDs engineered for long life</li>
+            <li><span>04</span> Clean installation support for homes &amp; offices</li>
+          </ul>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section id="quote">
-    <div class="wrap contact-grid">
+      <div class="wrap split flip split-gap">
+        <figure class="split-img" data-reveal>
+          <img src="assets/tiles.jpg" alt="Curated architectural porcelain tiles" loading="lazy">
+        </figure>
+        <div class="split-copy" data-reveal>
+          <p class="kicker">One-Stop Assurance</p>
+          <h2>Trusted brands.<br><em>Best price</em> guarantee.</h2>
+          <p class="lead">Skip chasing five separate vendors. Coordinate tiles, sanitary ware, and architectural lighting through one responsive WhatsApp desk.</p>
+          <div class="tag-cloud">
+            <span>Premium Quality</span>
+            <span>Durable &amp; Reliable</span>
+            <span>Modern Designs</span>
+            <span>Expert Support</span>
+            <span>On-Time Delivery</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <section class="bp bp-stats-band">
+      <div class="wrap stats-grid">
+        <div class="stat" data-reveal><div class="stat-val" data-count="5">5</div><div class="stat-lbl">Curated Categories</div></div>
+        <div class="stat" data-reveal><div class="stat-val">100%</div><div class="stat-lbl">Quality Checked</div></div>
+        <div class="stat" data-reveal><div class="stat-val">1-Stop</div><div class="stat-lbl">Interior Solution</div></div>
+        <div class="stat" data-reveal><div class="stat-val">Direct</div><div class="stat-lbl">WhatsApp Pricing</div></div>
+      </div>
+    </section>
+
+    <!-- Specifications -->
+    <section class="bp" id="specs">
+      <div class="wrap specs-wrap">
+        <div class="section-head center" data-reveal>
+          <p class="kicker">Brand Profile</p>
+          <h2>Showroom <em>Standards.</em></h2>
+        </div>
+        <table class="spec-table" data-reveal>
+          <tbody>
+            <tr><td>Company</td><td>Nexa Build Construction</td></tr>
+            <tr><td>Tagline</td><td>Better Products, Better Living — Building Your Dreams</td></tr>
+            <tr><td>Core Range</td><td>Tiles · Sanitary Ware · LED Lighting · Stair Sensors · Profile Lighting</td></tr>
+            <tr><td>Ideal Projects</td><td>New Homes · Renovations · Apartments · Offices · Retail Showrooms</td></tr>
+            <tr><td>Commitments</td><td>Best Price Guarantee · Trusted Brands · Expert Support · On-Time Delivery</td></tr>
+            <tr><td>Instagram</td><td><a href="https://instagram.com/nexa_buildconstruction" target="_blank" rel="noopener">@nexa_buildconstruction</a></td></tr>
+            <tr><td>Call / WhatsApp</td><td><a href="tel:+918453787205">+91 84537 87205</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Asymmetric Gallery -->
+    <section class="bp bp-elevated" id="gallery">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Finish Gallery</p>
+          <h2>Designed to <em>endure.</em></h2>
+        </div>
+        <div class="gallery">
+          <button class="g-item g1" type="button" data-full="assets/profile.jpg" data-cap="Seamless Recessed Linear Profile Lighting" data-reveal>
+            <img src="assets/profile.jpg" alt="Linear profile lighting corridor" loading="lazy"><span>Profile Lighting</span>
+          </button>
+          <button class="g-item g2" type="button" data-full="assets/sanitary.jpg" data-cap="Sculptural Sanitary Ware & Chrome Fittings" data-reveal>
+            <img src="assets/sanitary.jpg" alt="Modern sanitary ware suite" loading="lazy"><span>Sanitary Ware</span>
+          </button>
+          <button class="g-item g3" type="button" data-full="assets/pendant.jpg" data-cap="Designer Ambient Pendant LEDs" data-reveal>
+            <img src="assets/pendant.jpg" alt="Pendant LED lights" loading="lazy"><span>LED Lighting</span>
+          </button>
+          <button class="g-item g4" type="button" data-full="assets/hero.jpg" data-cap="Complete Curated Bath & Foyer Solution" data-reveal>
+            <img src="assets/hero.jpg" alt="Curated bath and foyer showroom" loading="lazy"><span>Showroom Suite</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote Form -->
+    <section class="bp" id="quote">
+      <div class="wrap visit-grid">
+        <div data-reveal>
+          <p class="kicker">Direct Project Desk</p>
+          <h2>Request catalogue<br>&amp; <em>best price.</em></h2>
+          <p class="lead">Share your material requirement — our team responds promptly on WhatsApp with curated photos, finishes, and transparent quotes.</p>
+          <div class="direct-box">
+            <span>Call / WhatsApp Today</span>
+            <a href="tel:+918453787205">+91 84537 87205</a>
+            <p>Instagram: @nexa_buildconstruction</p>
+          </div>
+        </div>
+
+        <form id="quoteForm" class="quote-form" data-reveal novalidate>
+          <h3>Get a Fast Quote</h3>
+          <div class="field">
+            <label for="qName">Your Name</label>
+            <input id="qName" type="text" placeholder="e.g., Rohit Sharma" required>
+          </div>
+          <div class="field">
+            <label for="qCat">Product Category</label>
+            <select id="qCat">
+              <option>Tiles (Wall / Floor / Vitrified)</option>
+              <option>Sanitary Ware &amp; Bath Fittings</option>
+              <option>Modern LED Lighting</option>
+              <option>Automatic Stair Sensor Lights</option>
+              <option>Linear Profile Lighting</option>
+              <option>Complete Home Interior Package</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qNote">Project Details (optional)</label>
+            <textarea id="qNote" rows="3" placeholder="e.g., 3BHK flat renovation — need tiles, bathware & stair sensor kit"></textarea>
+          </div>
+          <p class="form-msg" id="qMsg" role="status"></p>
+          <button type="submit" class="btn-accent btn-full">Send Inquiry on WhatsApp →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="f-brand">
+        <span class="f-word">NEXA BUILD</span>
+        <span class="f-sub">Construction &amp; Interiors</span>
+        <p>Every detail, perfectly curated. Quality products, trusted brands, and perfect finish for modern homes and commercial projects.</p>
+      </div>
       <div>
-        <p class="sec-kicker">Direct Inquiry</p>
-        <h2 class="sec-title">We Build Quality.<br>You Live Beautifully.</h2>
-        <p class="sec-sub">Need a quote for your home, showroom, or construction project? Send your requirement directly to our WhatsApp desk for fast pricing and expert guidance.</p>
-        <p style="margin-top:18px;font-weight:700;font-size:18px;color:var(--navy);">📞 <a href="tel:+918453787205">+91 84537 87205</a></p>
-        <p style="margin-top:6px;font-size:13.5px;color:var(--blue);font-weight:600;">Instagram: @nexa_buildconstruction</p>
+        <h4>Products</h4>
+        <a href="#collections" data-jump="tiles">Tiles</a>
+        <a href="#collections" data-jump="sanitary">Sanitary Ware</a>
+        <a href="#collections" data-jump="lighting">LED Lighting</a>
+        <a href="#collections" data-jump="sensor">Stair Sensors</a>
+        <a href="#collections" data-jump="profile">Profile Lighting</a>
       </div>
-
-      <form class="form-card" id="leadForm" novalidate>
-        <div class="field">
-          <label for="nName">Your Name</label>
-          <input id="nName" type="text" placeholder="Enter your name" required>
-        </div>
-        <div class="field">
-          <label for="nItem">What Do You Need?</label>
-          <select id="nItem">
-            <option>Tiles (Wall / Floor / Vitrified)</option>
-            <option>Sanitary Ware &amp; Bath Fittings</option>
-            <option>Modern LED Lighting</option>
-            <option>Automatic Stair Sensor Lights</option>
-            <option>Profile Lighting</option>
-            <option>Complete Home / Project Package</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="nMsg">Project Details / Area (optional)</label>
-          <textarea id="nMsg" rows="3" placeholder="e.g., 2BHK renovation, need tiles + stair lights..."></textarea>
-        </div>
-        <p class="err" id="nErr"></p>
-        <button type="submit" class="btn btn-navy">Send Inquiry on WhatsApp →</button>
-      </form>
+      <div>
+        <h4>Explore</h4>
+        <a href="#craft">Showroom Craft</a>
+        <a href="#specs">Standards</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#quote">Get Quote</a>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href="tel:+918453787205">+91 84537 87205</a>
+        <a href="https://wa.me/918453787205" target="_blank" rel="noopener">WhatsApp Desk</a>
+        <a href="https://instagram.com/nexa_buildconstruction" target="_blank" rel="noopener">@nexa_buildconstruction</a>
+      </div>
     </div>
-  </section>
-</main>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Nexa Build Construction. All rights reserved.</span>
+      <span>Concept preview by PrimeCraft Studio · Representative visuals until final showroom photos.</span>
+    </div>
+  </footer>
 
-<footer>
-  <div class="wrap">
-    <b>Nexa Build Construction</b>
-    <p>Better Products, Better Living · Tiles · Sanitary · Lighting · Sensors</p>
-    <a class="ig" href="https://instagram.com/nexa_buildconstruction" target="_blank" rel="noopener noreferrer">@nexa_buildconstruction</a>
-    <p style="margin-top:14px;opacity:0.55;font-size:11.5px;">Sample preview prepared by PrimeCraft Studio · Final site uses client's real showroom photos.</p>
+  <div class="mobile-dock" id="mobileDock">
+    <a href="tel:+918453787205" class="md-call">Call Now</a>
+    <a href="https://wa.me/918453787205?text=Hello%20Nexa%20Build%20Construction%2C%20please%20share%20product%20catalogue%20and%20pricing." class="md-wa" target="_blank" rel="noopener">WhatsApp</a>
   </div>
-</footer>
 
-<div class="dock">
-  <a class="dock-call" href="tel:+918453787205">Call Now</a>
-  <a class="dock-wa" href="https://wa.me/918453787205?text=Hello%20Nexa%20Build%20Construction%2C%20I%20want%20product%20catalogue.">WhatsApp</a>
-</div>
+  <!-- Detail Modal -->
+  <div id="prodModal" class="modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="modal-media"><img id="mImg" src="" alt=""></div>
+      <div class="modal-body">
+        <span class="m-kicker" id="mKicker"></span>
+        <h3 id="mTitle"></h3>
+        <p class="m-tag" id="mTag"></p>
+        <ul class="m-list" id="mList"></ul>
+        <div class="m-actions">
+          <a id="mWa" href="#" target="_blank" rel="noopener" class="btn-accent">Get Catalogue on WhatsApp</a>
+          <a href="tel:+918453787205" class="btn-glass">Call Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<script>
-  const tabs = document.querySelectorAll('.tab');
-  const cards = document.querySelectorAll('.cat-card');
-  tabs.forEach(t => t.addEventListener('click', () => {
-    tabs.forEach(x => x.classList.remove('active'));
-    t.classList.add('active');
-    const c = t.dataset.cat;
-    cards.forEach(card => card.classList.toggle('hidden', c !== 'all' && card.dataset.cat !== c));
-  }));
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" hidden>
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+  </div>
 
-  document.getElementById('leadForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const name = document.getElementById('nName').value.trim();
-    const item = document.getElementById('nItem').value;
-    const msg = document.getElementById('nMsg').value.trim();
-    const err = document.getElementById('nErr');
-    if (name.length < 2) { err.textContent = 'Please enter your name.'; return; }
-    err.textContent = '';
-    const text = `Hello Nexa Build Construction,\nName: ${name}\nRequirement: ${item}${msg ? `\nDetails: ${msg}` : ''}\nPlease share catalogue and best price.`;
-    window.open(`https://wa.me/918453787205?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-  });
-</script>
+  <script src="main.js"></script>
 </body>
 </html>
